@@ -1,0 +1,298 @@
+/* Harbour AI — "lamp left on" theme
+   A dim evening room: moss-charcoal walls, linen text, one warm lamp. */
+
+:root {
+  --night: #1b2320;      /* page */
+  --night-deep: #141a18; /* chat frame, help panel */
+  --linen: #ebe5d7;      /* main text */
+  --sage: #a6ad9f;       /* secondary text */
+  --moss: #33403a;       /* rules, outlines */
+  --lamp: #e7b763;       /* the one warm accent */
+  --lamp-ink: #2a1f0c;   /* text on lamp */
+
+  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --sans: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+
+  --measure: 34rem;
+  --gutter: clamp(20px, 5vw, 64px);
+}
+
+* { box-sizing: border-box; }
+html { color-scheme: dark; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--night);
+  color: var(--linen);
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+[hidden] { display: none !important; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--lamp); outline-offset: 3px; border-radius: 4px; }
+
+/* The lamp: one soft pool of warm light behind the greeting */
+.lamp {
+  position: fixed;
+  top: -22vmax;
+  left: -18vmax;
+  width: 70vmax;
+  height: 70vmax;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(231, 183, 99, .16), rgba(231, 183, 99, .05) 55%, transparent);
+  z-index: 0;
+}
+.topbar, main, .site-foot, .demo-banner { position: relative; z-index: 1; }
+
+/* Header */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26px var(--gutter);
+}
+.wordmark {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-style: italic;
+  text-decoration: none;
+  letter-spacing: -.01em;
+}
+.user-chip { display: flex; align-items: center; gap: 12px; font-family: var(--sans); font-size: .9rem; color: var(--sage); }
+.user-chip img { width: 28px; height: 28px; border-radius: 50%; background: var(--moss); }
+
+/* Buttons */
+.btn {
+  font-family: var(--sans);
+  font-size: .95rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.btn-quiet {
+  padding: 9px 16px;
+  border: 1px solid var(--moss);
+  border-radius: 999px;
+}
+.btn-quiet:hover { border-color: var(--sage); }
+.btn-text { padding: 6px 0; color: var(--sage); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--moss); }
+.btn-text:hover { color: var(--linen); text-decoration-color: var(--sage); }
+.btn-lamp {
+  padding: 16px 28px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  background: var(--lamp);
+  color: var(--lamp-ink);
+  border-radius: 14px 14px 14px 4px; /* a speech-bubble corner, just once */
+}
+.btn-lamp:hover { background: #f0c677; }
+.btn-lamp:active { transform: translateY(1px); }
+.g-logo { width: 17px; height: 17px; }
+
+.demo-banner {
+  margin: 0 var(--gutter);
+  padding: 10px 14px;
+  border: 1px dashed var(--moss);
+  border-radius: 8px;
+  font-family: var(--sans);
+  font-size: .85rem;
+  color: var(--sage);
+  max-width: max-content;
+}
+.demo-banner code { color: var(--linen); }
+
+main { flex: 1; width: 100%; padding: 0 var(--gutter); }
+
+/* Hero */
+.hero { padding: clamp(56px, 12vh, 120px) 0 clamp(64px, 10vh, 104px); max-width: 52rem; }
+h1 {
+  font-weight: 400;
+  font-size: clamp(2.6rem, 7vw, 5.2rem);
+  line-height: 1.02;
+  letter-spacing: -.025em;
+  margin: 0 0 32px;
+}
+h1 span { display: block; }
+#moodLine { color: var(--sage); font-style: italic; }
+.lede { max-width: var(--measure); color: var(--linen); margin: 0 0 40px; opacity: .92; }
+.cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+.cta-note { font-family: var(--sans); font-size: .88rem; color: var(--sage); }
+.auth-msg { min-height: 1.5em; margin: 16px 0 0; font-family: var(--sans); font-size: .9rem; color: #f0a48a; }
+
+/* Section headings */
+h2 {
+  font-weight: 400;
+  font-size: 1.6rem;
+  letter-spacing: -.01em;
+  margin: 0 0 22px;
+}
+
+/* Topics: a loose, hand-set line of things people bring */
+.topics {
+  border-top: 1px solid var(--moss);
+  padding: 48px 0 56px;
+}
+.topic-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  max-width: 50rem;
+  font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+  font-style: italic;
+  color: var(--sage);
+}
+.topic-list li:not(:last-child)::after { content: ","; margin-right: .45em; }
+.topic-list li:last-child::before { content: "or "; font-style: normal; }
+
+/* How it works: a real sequence, so it's numbered */
+.how {
+  border-top: 1px solid var(--moss);
+  padding: 48px 0 64px;
+  display: grid;
+  grid-template-columns: minmax(12rem, 1fr) 2.2fr;
+  column-gap: 48px;
+}
+.how h2 { grid-row: span 2; }
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 28px; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 2.2rem 1fr; }
+.steps li::before {
+  content: counter(step);
+  font-size: 1.6rem;
+  line-height: 1.1;
+  color: var(--lamp);
+  font-style: italic;
+}
+.steps h3 { grid-column: 2; margin: 0 0 4px; font-family: var(--sans); font-size: 1.02rem; font-weight: 600; }
+.steps p { grid-column: 2; margin: 0; color: var(--sage); max-width: var(--measure); }
+.privacy {
+  margin: 36px 0 0;
+  max-width: var(--measure);
+  font-size: 1rem;
+  color: var(--sage);
+}
+
+/* Help: the part that matters most if someone is struggling */
+.help {
+  background: var(--night-deep);
+  border-radius: 20px;
+  padding: clamp(28px, 4vw, 44px);
+  margin: 0 0 72px;
+}
+.help p { margin: 0; color: var(--sage); max-width: var(--measure); }
+.numbers { display: flex; flex-wrap: wrap; gap: 20px 56px; margin: 26px 0; }
+.numbers a { text-decoration: none; display: flex; flex-direction: column; }
+.numbers strong { font-weight: 400; font-size: clamp(2rem, 4vw, 2.6rem); letter-spacing: -.01em; line-height: 1.1; }
+.numbers span { font-family: var(--sans); font-size: .88rem; color: var(--sage); }
+.numbers a:hover strong { color: var(--lamp); }
+.help-foot { font-size: 1rem; }
+
+/* Chat view */
+.chat-head { padding: 8px 0 18px; }
+.chat-mount {
+  height: min(74vh, 760px);
+  background: var(--night-deep);
+  border: 1px solid var(--moss);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.chat-mount iframe { width: 100%; height: 100%; border: 0; background: var(--linen); }
+.chat-foot { font-family: var(--sans); font-size: .85rem; color: var(--sage); margin: 14px 0 32px; }
+.demo-chat {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+  color: var(--sage);
+  font-style: italic;
+}
+
+/* n8n chat widget, matched to the room.
+   Variables are set on the mount (not :root) so n8n's own stylesheet,
+   which loads later and redefines :root, can't override them. */
+#chatMount {
+  --chat--color--primary: var(--lamp);
+  --chat--color-primary: var(--lamp);
+  --chat--color--primary-shade-50: #d9a54f;
+  --chat--color--primary--shade-100: #c8963f;
+  --chat--color--secondary: var(--lamp);
+  --chat--color-secondary: var(--lamp);
+  --chat--color-white: var(--night-deep);
+  --chat--color-light: var(--night-deep);
+  --chat--color-light-shade-50: #1f2724;
+  --chat--color-light-shade-100: var(--moss);
+  --chat--color-medium: var(--moss);
+  --chat--color-dark: var(--linen);
+  --chat--color-typing: var(--sage);
+  --chat--font-family: var(--sans);
+  --chat--border-radius: 14px;
+  --chat--spacing: 1rem;
+
+  --chat--header--background: var(--night-deep);
+  --chat--header--color: var(--linen);
+  --chat--header--padding: 18px 24px;
+  --chat--header--border-bottom: 1px solid var(--moss);
+  --chat--heading--font-size: 1.25rem;
+  --chat--subtitle--font-size: .85rem;
+
+  --chat--body--background: var(--night-deep);
+  --chat--messages-list--padding: 24px;
+  --chat--message--font-size: 1rem;
+  --chat--message--padding: 12px 16px;
+  --chat--message--border-radius: 14px;
+  --chat--message--bot--background: #27312d;
+  --chat--message--bot--color: var(--linen);
+  --chat--message--bot--border: none;
+  --chat--message--user--background: var(--lamp);
+  --chat--message--user--color: var(--lamp-ink);
+  --chat--message--user--border: none;
+
+  --chat--footer--background: var(--night-deep);
+  --chat--footer--color: var(--linen);
+  --chat--footer--border-top: 1px solid var(--moss);
+  --chat--footer--padding: 14px 20px;
+  --chat--input--container--background: #222b27;
+  --chat--input--container--border: 1px solid var(--moss);
+  --chat--input--background: transparent;
+  --chat--input--text-color: var(--linen);
+  --chat--input--font-size: 1rem;
+  --chat--input--send--button--background: transparent;
+  --chat--input--send--button--color: var(--lamp);
+  --chat--input--send--button--background-hover: transparent;
+  --chat--input--send--button--color-hover: #f0c677;
+  --chat--input--file--button--color: var(--sage);
+}
+/* Belt and braces for the text box itself */
+#chatMount .chat-inputs textarea { color: var(--linen); background: transparent; caret-color: var(--lamp); }
+#chatMount .chat-inputs textarea::placeholder { color: var(--sage); opacity: 1; }
+#chatMount .chat-inputs:focus-within { border-color: var(--sage); }
+#chatMount .chat-header h1 { font-family: var(--serif); font-weight: 400; font-style: italic; margin: 0; }
+#chatMount .chat-header p { color: var(--sage); margin: 4px 0 0; }
+#chatMount .chat-message { width: fit-content; max-width: min(80%, 40rem); line-height: 1.55; }
+
+.site-foot {
+  padding: 28px var(--gutter) 36px;
+  font-family: var(--sans);
+  font-size: .85rem;
+  color: var(--sage);
+}
+.site-foot p { margin: 0; }
+
+@media (max-width: 760px) {
+  .how { grid-template-columns: 1fr; }
+  .how h2 { grid-row: auto; }
+  .user-chip span { display: none; }
+  .cta-row { flex-direction: column; align-items: flex-start; }
+}
